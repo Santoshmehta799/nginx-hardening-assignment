@@ -87,6 +87,7 @@ cat <<'EOF'
 - The block lists (dotfiles, extensions) are deny-lists. The better fix is to never deploy secrets or backups into the web root, or to serve only an allow-list of built assets.
 - HTTP only. With more time: HTTPS (self-signed or Let's Encrypt), security headers (`X-Frame-Options`, `X-Content-Type-Options`, HSTS), rate limiting and logging of blocked requests / fail2ban.
 - The services run with `nohup` for the demo. In production they would run under systemd with gunicorn.
+- In the "before" state the backends answered directly and leaked `Server: Werkzeug/3.1.9 Python/3.14.4`. Binding to `127.0.0.1` hides that as well.
 - The Security Group should allow only 22 (restricted to my IP), 80 and 443.
 EOF
 } > README.md

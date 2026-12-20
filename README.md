@@ -148,10 +148,67 @@ Server: nginx
 
 The apps bind to `127.0.0.1` only. Binding in the app itself is the most reliable option: even if a firewall or Security Group is opened by mistake, nothing is listening on the public interface. No Docker is used, so there is no Docker-bypasses-ufw problem.
 
+### Before (app bound to 0.0.0.0, Security Group open), tested from an external machine
+
+```
+$ ss -tln | grep -E ":800[234]"      (on the server)
+LISTEN 0      128          0.0.0.0:8004      0.0.0.0:*   
+LISTEN 0      128          0.0.0.0:8003      0.0.0.0:*   
+LISTEN 0      128          0.0.0.0:8002      0.0.0.0:*   
+
+$ curl.exe -I http://<EC2-IP>:8002   (from my laptop, Security Group open)
+HTTP/1.1 200 OK
+Server: Werkzeug/3.1.9 Python/3.14.4
+Date: Sun, 20 Dec 2026 11:58:10 GMT
+Content-Type: application/json
+Content-Length: 38
+Connection: close
+
+$ curl.exe -I http://<EC2-IP>:8003
+HTTP/1.1 200 OK
+Server: Werkzeug/3.1.9 Python/3.14.4
+Date: Sun, 20 Dec 2026 11:58:21 GMT
+Content-Type: application/json
+Content-Length: 38
+Connection: close
+
+$ curl.exe -I http://<EC2-IP>:8004
+HTTP/1.1 200 OK
+Server: Werkzeug/3.1.9 Python/3.14.4
+Date: Sun, 20 Dec 2026 11:58:23 GMT
+Content-Type: application/json
+Content-Length: 38
+Connection: close
+```
+
+### After (bound to 127.0.0.1, Security Group still open), tested from an external machine
+
+```
+$ ss -tln | grep -E ":800[234]"      (on the server)
+LISTEN 0      2048       127.0.0.1:8003      0.0.0.0:*   
+LISTEN 0      2048       127.0.0.1:8002      0.0.0.0:*   
+LISTEN 0      2048       127.0.0.1:8004      0.0.0.0:*   
+
+$ curl.exe -I --max-time 5 http://<EC2-IP>:8002   (from my laptop, Security Group still open)
+curl: (7) Failed to connect to <EC2-IP> port 8002 after 3467 ms: Could not connect to server
+
+$ curl.exe -I --max-time 5 http://<EC2-IP>:8003
+curl: (7) Failed to connect to <EC2-IP> port 8003 after 3420 ms: Could not connect to server
+
+$ curl.exe -I --max-time 5 http://<EC2-IP>:8004
+curl: (7) Failed to connect to <EC2-IP> port 8004 after 3427 ms: Could not connect to server
+
+$ curl.exe -I http://<EC2-IP>/service-a/      (through Nginx on port 80)
+HTTP/1.1 200 OK
+Server: nginx
+Content-Type: application/json
+```
+
 ## Limitations and what I would improve
 
 - The `Server` header still says `nginx` (without version). Removing it completely needs the `headers-more` module.
 - The block lists (dotfiles, extensions) are deny-lists. The better fix is to never deploy secrets or backups into the web root, or to serve only an allow-list of built assets.
 - HTTP only. With more time: HTTPS (self-signed or Let's Encrypt), security headers (`X-Frame-Options`, `X-Content-Type-Options`, HSTS), rate limiting and logging of blocked requests / fail2ban.
 - The services run with `nohup` for the demo. In production they would run under systemd with gunicorn.
+- In the "before" state the backends answered directly and leaked `Server: Werkzeug/3.1.9 Python/3.14.4`. Binding to `127.0.0.1` hides that as well.
 - The Security Group should allow only 22 (restricted to my IP), 80 and 443.

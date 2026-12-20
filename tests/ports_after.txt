@@ -1,0 +1,18 @@
+$ ss -tln | grep -E ":800[234]"      (on the server)
+LISTEN 0      2048       127.0.0.1:8003      0.0.0.0:*   
+LISTEN 0      2048       127.0.0.1:8002      0.0.0.0:*   
+LISTEN 0      2048       127.0.0.1:8004      0.0.0.0:*   
+
+$ curl.exe -I --max-time 5 http://<EC2-IP>:8002   (from my laptop, Security Group still open)
+curl: (7) Failed to connect to <EC2-IP> port 8002 after 3467 ms: Could not connect to server
+
+$ curl.exe -I --max-time 5 http://<EC2-IP>:8003
+curl: (7) Failed to connect to <EC2-IP> port 8003 after 3420 ms: Could not connect to server
+
+$ curl.exe -I --max-time 5 http://<EC2-IP>:8004
+curl: (7) Failed to connect to <EC2-IP> port 8004 after 3427 ms: Could not connect to server
+
+$ curl.exe -I http://<EC2-IP>/service-a/      (through Nginx on port 80)
+HTTP/1.1 200 OK
+Server: nginx
+Content-Type: application/json
