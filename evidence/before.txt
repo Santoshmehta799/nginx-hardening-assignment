@@ -1,0 +1,94 @@
+### curl -i /.env
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0100     86 100     86   0      0  66153      0                              0100     86 100     86   0      0  62138      0                              0100     86 100     86   0      0  59187      0                              0
+HTTP/1.1 200 OK
+Server: nginx/1.28.3 (Ubuntu)
+Date: Tue, 15 Dec 2026 12:02:19 GMT
+Content-Type: application/octet-stream
+Content-Length: 86
+Last-Modified: Tue, 15 Dec 2026 11:50:29 GMT
+Connection: keep-alive
+ETag: "6b212985-56"
+Accept-Ranges: bytes
+
+DB_PASSWORD=fake_password_123
+SECRET_KEY=fake_secret_key_abc
+API_TOKEN=fake_token_xyz
+
+### curl -I /.git/config
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0  0    100   0      0   0      0      0      0                              0  0    100   0      0   0      0      0      0                              0  0    100   0      0   0      0      0      0                              0
+HTTP/1.1 200 OK
+Server: nginx/1.28.3 (Ubuntu)
+Date: Tue, 15 Dec 2026 12:02:19 GMT
+Content-Type: application/octet-stream
+Content-Length: 100
+Last-Modified: Tue, 15 Dec 2026 11:50:48 GMT
+Connection: keep-alive
+ETag: "6b212998-64"
+Accept-Ranges: bytes
+
+
+### curl -I /db.sql
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0  0     17   0      0   0      0      0      0                              0  0     17   0      0   0      0      0      0                              0  0     17   0      0   0      0      0      0                              0
+HTTP/1.1 200 OK
+Server: nginx/1.28.3 (Ubuntu)
+Date: Tue, 15 Dec 2026 12:02:19 GMT
+Content-Type: application/octet-stream
+Content-Length: 17
+Last-Modified: Tue, 15 Dec 2026 11:51:08 GMT
+Connection: keep-alive
+ETag: "6b2129ac-11"
+Accept-Ranges: bytes
+
+
+### curl -I /service-a/.env
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0  0    207   0      0   0      0      0      0                              0  0    207   0      0   0      0      0      0                              0  0    207   0      0   0      0      0      0                              0
+HTTP/1.1 404 NOT FOUND
+Server: nginx/1.28.3 (Ubuntu)
+Date: Tue, 15 Dec 2026 12:02:19 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 207
+Connection: keep-alive
+
+
+### curl -i /nonexistent
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0100    159 100    159   0      0 281.8k      0                              0100    159 100    159   0      0 248.0k      0                              0100    159 100    159   0      0 223.4k      0                              0
+HTTP/1.1 200 OK
+Server: nginx/1.28.3 (Ubuntu)
+Date: Tue, 15 Dec 2026 12:02:19 GMT
+Content-Type: text/html
+Content-Length: 159
+Last-Modified: Tue, 15 Dec 2026 11:48:18 GMT
+Connection: keep-alive
+ETag: "6b212902-9f"
+Accept-Ranges: bytes
+
+<!DOCTYPE html>
+<html>
+<head><title>Demo Frontend</title></head>
+<body>
+  <h1>Demo Frontend</h1>
+  <p>Ye assignment ka frontend build hai.</p>
+</body>
+</html>
+
+### curl -I /service-a/health
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0  0     43   0      0   0      0      0      0                              0  0     43   0      0   0      0      0      0                              0  0     43   0      0   0      0      0      0                              0
+HTTP/1.1 200 OK
+Server: nginx/1.28.3 (Ubuntu)
+Date: Tue, 15 Dec 2026 12:02:19 GMT
+Content-Type: application/json
+Content-Length: 43
+Connection: keep-alive
+

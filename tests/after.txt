@@ -1,0 +1,42 @@
+== curl -I http://localhost/.env
+HTTP/1.1 404 Not Found
+Server: nginx
+Date: Fri, 18 Dec 2026 17:00:52 GMT
+== curl -I http://localhost/.git/config
+HTTP/1.1 404 Not Found
+Server: nginx
+Date: Fri, 18 Dec 2026 17:00:52 GMT
+== curl -I http://localhost/db.sql
+HTTP/1.1 404 Not Found
+Server: nginx
+Date: Fri, 18 Dec 2026 17:00:52 GMT
+== curl -I http://localhost/backup.zip
+HTTP/1.1 404 Not Found
+Server: nginx
+Date: Fri, 18 Dec 2026 17:00:52 GMT
+== curl -I http://localhost/service-a/.env
+HTTP/1.1 404 Not Found
+Server: nginx
+Date: Fri, 18 Dec 2026 17:00:52 GMT
+== curl -I http://localhost/doesnotexist
+HTTP/1.1 200 OK
+Server: nginx
+Date: Fri, 18 Dec 2026 17:00:52 GMT
+== curl -I http://localhost/%2eenv
+HTTP/1.1 404 Not Found
+Server: nginx
+Date: Fri, 18 Dec 2026 17:00:52 GMT
+== curl -I http://localhost/.well-known/test.txt
+HTTP/1.1 200 OK
+Server: nginx
+Date: Fri, 18 Dec 2026 17:00:52 GMT
+== curl --path-as-is -I http://localhost/x/../.env
+HTTP/1.1 404 Not Found
+Server: nginx
+Date: Fri, 18 Dec 2026 17:00:52 GMT
+== Server header
+Server: nginx
+== Error page
+<hr><center>nginx</center>
+</body>
+</html>
